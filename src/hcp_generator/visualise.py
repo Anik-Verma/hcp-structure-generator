@@ -52,9 +52,16 @@ def plot_structure(
     idx, dist = neighbour_shell(positions, box, centre_index, tol)
     centre = positions[centre_index]
     nbrs = centre + minimum_image(positions[idx] - centre, box)  # periodic images
-    for p in nbrs:
-        ax.plot(*zip(centre, p), color="crimson", lw=1.8)
-    ax.scatter(*nbrs.T, s=110, c="crimson", edgecolors="k", label=f"{len(idx)} neighbours")
+    # colour neighbours by shell: ideal HCP has one shell, real metals split (e.g. 6 + 6)
+    shells = np.round(dist, 4)
+    palette = ["crimson", "#2ca02c", "#9467bd"]
+    for k, level in enumerate(np.unique(shells)):
+        sel = shells == level
+        colour = palette[k % len(palette)]
+        for q in nbrs[sel]:
+            ax.plot(*zip(centre, q), color=colour, lw=1.8)
+        ax.scatter(*nbrs[sel].T, s=110, c=colour, edgecolors="k",
+                   label=f"{int(sel.sum())} neighbours at d = {level:.3f}")
     ax.scatter(*centre, s=180, c="gold", edgecolors="k", label="centre atom")
 
     if show_cell:
