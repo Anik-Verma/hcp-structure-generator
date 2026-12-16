@@ -3,7 +3,7 @@
 Generate hexagonal close-packed (HCP) crystal structures in Python, find nearest
 neighbours, verify the coordination number and visualise the result in 3D.
 
-[![CI](https://github.com/YOUR_USERNAME/hcp-structure-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_USERNAME/hcp-structure-generator/actions)
+[![CI](https://github.com/Anik-Verma/hcp-structure-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/Anik-Verma/hcp-structure-generator/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-%3E%3D3.10-blue.svg)](pyproject.toml)
 
@@ -50,7 +50,7 @@ CN = 12 verified
 ## Install
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/hcp-structure-generator.git
+git clone https://github.com/Anik-Verma/hcp-structure-generator.git
 cd hcp-structure-generator
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
